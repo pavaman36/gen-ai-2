@@ -1,0 +1,3 @@
+import {NextRequest,NextResponse} from "next/server";import {all,save,remove} from "@/lib/store";
+export async function PATCH(req:NextRequest,{params}:{params:{id:string}}){const item=(await all<Record<string,unknown>&{id:string}>("notes")).find(x=>x.id===params.id);if(!item)return NextResponse.json({error:"Note not found."},{status:404});const updated={...item,...await req.json(),id:item.id};await save("notes",updated);return NextResponse.json({item:updated})}
+export async function DELETE(_req:Request,{params}:{params:{id:string}}){await remove("notes",params.id);return NextResponse.json({ok:true})}
